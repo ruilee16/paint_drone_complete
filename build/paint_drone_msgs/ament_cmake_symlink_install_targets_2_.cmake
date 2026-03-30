@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/ruili/paint_drone_complete/build/paint_drone_msgs/rosidl_generator_py/paint_drone_msgs/paint_drone_msgs_s__rosidl_typesupport_c.so" "TARGETS" "paint_drone_msgs_s__rosidl_typesupport_c" "DESTINATION" "lib/python3.12/site-packages/paint_drone_msgs")

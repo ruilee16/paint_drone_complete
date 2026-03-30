@@ -1,0 +1,14 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "paint_drone_msgs__py",
+		"source" : "/home/ruili/paint_drone_complete/build/paint_drone_msgs/paint_drone_msgs__py"
+	}
+}

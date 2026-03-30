@@ -1,0 +1,88 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-e7d4eb645d64cfee0257.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.20"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "paint_drone_vision",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_build_paint_drone_vision_egg::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_build_paint_drone_vision_egg-0c494d5e49e4b162f9e3.json",
+					"name" : "ament_cmake_python_build_paint_drone_vision_egg",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_symlink_paint_drone_vision::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_symlink_paint_drone_vision-41bc9fb6ba82e1db01a8.json",
+					"name" : "ament_cmake_python_symlink_paint_drone_vision",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paint_drone_vision_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paint_drone_vision_uninstall-1538704b50a52982a618.json",
+					"name" : "paint_drone_vision_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-a987f81dd062f4b7a1d3.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/ruili/paint_drone_complete/build/paint_drone_vision",
+		"source" : "/home/ruili/paint_drone_complete/src/paint_drone_vision"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

@@ -1,0 +1,1 @@
+/home/ruili/paint_drone_complete/build/px4_msgs/rosidl_typesupport_fastrtps_cpp/px4_msgs/msg/detail/vehicle_command_ack__rosidl_typesupport_fastrtps_cpp.hpp

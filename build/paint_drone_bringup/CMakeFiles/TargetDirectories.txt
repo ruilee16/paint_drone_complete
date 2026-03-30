@@ -1,0 +1,9 @@
+/home/ruili/paint_drone_complete/build/paint_drone_bringup/CMakeFiles/uninstall.dir
+/home/ruili/paint_drone_complete/build/paint_drone_bringup/CMakeFiles/paint_drone_bringup_uninstall.dir
+/home/ruili/paint_drone_complete/build/paint_drone_bringup/CMakeFiles/test.dir
+/home/ruili/paint_drone_complete/build/paint_drone_bringup/CMakeFiles/edit_cache.dir
+/home/ruili/paint_drone_complete/build/paint_drone_bringup/CMakeFiles/rebuild_cache.dir
+/home/ruili/paint_drone_complete/build/paint_drone_bringup/CMakeFiles/list_install_components.dir
+/home/ruili/paint_drone_complete/build/paint_drone_bringup/CMakeFiles/install.dir
+/home/ruili/paint_drone_complete/build/paint_drone_bringup/CMakeFiles/install/local.dir
+/home/ruili/paint_drone_complete/build/paint_drone_bringup/CMakeFiles/install/strip.dir

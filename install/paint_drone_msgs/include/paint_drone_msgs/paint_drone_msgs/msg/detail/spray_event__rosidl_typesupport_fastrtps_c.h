@@ -1,0 +1,1 @@
+/home/ruili/paint_drone_complete/build/paint_drone_msgs/rosidl_typesupport_fastrtps_c/paint_drone_msgs/msg/detail/spray_event__rosidl_typesupport_fastrtps_c.h

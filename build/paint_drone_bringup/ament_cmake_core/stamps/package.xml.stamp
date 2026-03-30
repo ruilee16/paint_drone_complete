@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>paint_drone_bringup</name>
+  <version>0.1.0</version>
+  <description>Launch files and shared parameter config for the paint drone project.</description>
+  <maintainer email="dev@paintdrone.local">Paint Drone Dev</maintainer>
+  <license>MIT</license>
+  <depend>rclpy</depend>
+  <depend>paint_drone_core</depend>
+  <depend>paint_drone_vision</depend>
+  <depend>paint_drone_msgs</depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -1,0 +1,11 @@
+/home/ruili/paint_drone_complete/build/paint_task/CMakeFiles/uninstall.dir
+/home/ruili/paint_drone_complete/build/paint_task/CMakeFiles/paint_task_uninstall.dir
+/home/ruili/paint_drone_complete/build/paint_task/CMakeFiles/ament_cmake_python_symlink_paint_task.dir
+/home/ruili/paint_drone_complete/build/paint_task/CMakeFiles/ament_cmake_python_build_paint_task_egg.dir
+/home/ruili/paint_drone_complete/build/paint_task/CMakeFiles/test.dir
+/home/ruili/paint_drone_complete/build/paint_task/CMakeFiles/edit_cache.dir
+/home/ruili/paint_drone_complete/build/paint_task/CMakeFiles/rebuild_cache.dir
+/home/ruili/paint_drone_complete/build/paint_task/CMakeFiles/list_install_components.dir
+/home/ruili/paint_drone_complete/build/paint_task/CMakeFiles/install.dir
+/home/ruili/paint_drone_complete/build/paint_task/CMakeFiles/install/local.dir
+/home/ruili/paint_drone_complete/build/paint_task/CMakeFiles/install/strip.dir

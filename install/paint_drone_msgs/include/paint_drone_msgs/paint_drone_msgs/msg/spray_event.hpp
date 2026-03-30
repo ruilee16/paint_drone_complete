@@ -1,0 +1,1 @@
+/home/ruili/paint_drone_complete/build/paint_drone_msgs/rosidl_generator_cpp/paint_drone_msgs/msg/spray_event.hpp

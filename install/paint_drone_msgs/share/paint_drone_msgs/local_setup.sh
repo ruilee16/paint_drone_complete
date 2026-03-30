@@ -1,0 +1,1 @@
+/home/ruili/paint_drone_complete/build/paint_drone_msgs/ament_cmake_environment_hooks/local_setup.sh

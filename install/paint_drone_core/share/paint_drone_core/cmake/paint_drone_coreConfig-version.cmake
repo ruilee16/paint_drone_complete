@@ -1,0 +1,1 @@
+/home/ruili/paint_drone_complete/build/paint_drone_core/ament_cmake_core/paint_drone_coreConfig-version.cmake

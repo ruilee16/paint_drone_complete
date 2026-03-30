@@ -1,0 +1,505 @@
+<?xml version="1.0" ?>
+<!--
+  model_B_academic/model.sdf — Gazebo Harmonic (gz-sim 8)
+  =========================================================
+  Academic PTU research drone (PaintCopter-style quadrotor).
+  ROS 2 Jazzy + Gazebo Harmonic target.
+
+  All libgazebo_*.so plugins replaced with gz-sim system plugins.
+  PTU revolute joints remain — driven by JointPositionController system.
+  Depth camera uses CameraInfo + ImageFormat sensors (Harmonic API).
+-->
+<sdf version="1.10">
+  <model name="academic_ptu_spray_drone">
+
+    <!-- ================================================================ -->
+    <!-- BASE LINK                                                         -->
+    <!-- ================================================================ -->
+    <link name="base_link">
+      <pose>0 0 0.1 0 0 0</pose>
+
+      <inertial>
+        <mass>2.537</mass>
+        <inertia>
+          <ixx>0.0820</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.0820</iyy><iyz>0</iyz>
+          <izz>0.1500</izz>
+        </inertia>
+      </inertial>
+
+      <!-- Body plate -->
+      <visual name="body_plate">
+        <geometry><box><size>0.20 0.20 0.015</size></box></geometry>
+        <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.08 0.08 0.08 1</diffuse></material>
+      </visual>
+      <!-- Compute stack -->
+      <visual name="compute_stack">
+        <pose>0.02 0 -0.035 0 0 0</pose>
+        <geometry><box><size>0.16 0.10 0.050</size></box></geometry>
+        <material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.25 0.25 0.25 1</diffuse></material>
+      </visual>
+      <!-- Tether cable -->
+      <visual name="tether_cable">
+        <pose>-0.05 0 0.40 0 0 0</pose>
+        <geometry><cylinder><radius>0.006</radius><length>0.60</length></cylinder></geometry>
+        <material><ambient>0.1 0.25 0.85 0.5</ambient><diffuse>0.1 0.25 0.85 0.5</diffuse></material>
+      </visual>
+      <collision name="base_col">
+        <geometry><box><size>0.22 0.22 0.08</size></box></geometry>
+      </collision>
+
+      <!-- ============================================================ -->
+      <!-- SENSORS                                                       -->
+      <!-- ============================================================ -->
+
+      <!-- IMU -->
+      <sensor name="imu_sensor" type="imu">
+        <always_on>true</always_on>
+        <update_rate>250</update_rate>
+        <topic>/model/academic_ptu_spray_drone/imu</topic>
+        <imu>
+          <angular_velocity>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.009</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.009</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.009</stddev></noise></z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.021</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.021</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.021</stddev></noise></z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+
+      <!-- NavSat (GPS) -->
+      <sensor name="navsat_sensor" type="navsat">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <topic>/model/academic_ptu_spray_drone/navsat</topic>
+      </sensor>
+
+      <!-- Magnetometer -->
+      <sensor name="magnetometer_sensor" type="magnetometer">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <topic>/model/academic_ptu_spray_drone/magnetometer</topic>
+        <magnetometer>
+          <x><noise type="gaussian"><mean>0</mean><stddev>0.0004</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>0.0004</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>0.0004</stddev></noise></z>
+        </magnetometer>
+      </sensor>
+
+      <!-- Air pressure -->
+      <sensor name="air_pressure_sensor" type="air_pressure">
+        <always_on>true</always_on>
+        <update_rate>50</update_rate>
+        <topic>/model/academic_ptu_spray_drone/air_pressure</topic>
+        <air_pressure>
+          <pressure><noise type="gaussian"><mean>0</mean><stddev>0.01</stddev></noise></pressure>
+        </air_pressure>
+      </sensor>
+
+      <!-- 2D Hokuyo-style laser (270° sweep, wall detection) -->
+      <sensor name="hokuyo_scan" type="gpu_lidar">
+        <pose>0.05 0 -0.015 0 0 0</pose>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <update_rate>20</update_rate>
+        <topic>/model/academic_ptu_spray_drone/scan</topic>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>720</samples>
+              <resolution>0.5</resolution>
+              <min_angle>-2.35619</min_angle>
+              <max_angle>2.35619</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>1</samples>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.10</min>
+            <max>30.0</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise><type>gaussian</type><mean>0.0</mean><stddev>0.01</stddev></noise>
+        </lidar>
+      </sensor>
+
+      <!-- RealSense D435i depth camera -->
+      <sensor name="realsense_depth" type="depth_camera">
+        <pose>0.05 0 -0.012 0 0 0</pose>
+        <always_on>true</always_on>
+        <update_rate>30</update_rate>
+        <topic>/model/academic_ptu_spray_drone/depth_camera</topic>
+        <camera>
+          <horizontal_fov>1.5184</horizontal_fov>
+          <image>
+            <width>848</width>
+            <height>480</height>
+            <format>R_FLOAT32</format>
+          </image>
+          <clip><near>0.1</near><far>10.0</far></clip>
+          <noise><type>gaussian</type><mean>0.0</mean><stddev>0.01</stddev></noise>
+        </camera>
+      </sensor>
+
+      <!-- Stereo camera (left lens) -->
+      <sensor name="stereo_left" type="camera">
+        <pose>0.06 0.06 0.022 0 0 0</pose>
+        <always_on>true</always_on>
+        <update_rate>30</update_rate>
+        <topic>/model/academic_ptu_spray_drone/stereo/left</topic>
+        <camera>
+          <horizontal_fov>2.0944</horizontal_fov>
+          <image>
+            <width>1280</width>
+            <height>720</height>
+            <format>L_INT8</format>
+          </image>
+          <clip><near>0.02</near><far>100.0</far></clip>
+          <noise><type>gaussian</type><mean>0.0</mean><stddev>0.007</stddev></noise>
+        </camera>
+      </sensor>
+
+    </link>
+
+    <!-- ================================================================ -->
+    <!-- QUADROTOR ARMS + ROTORS (4, X-config)                            -->
+    <!-- ================================================================ -->
+
+    <link name="rotor_0">
+      <pose>0.325 -0.325 0.118 0 0 0</pose>
+      <inertial><mass>0.030</mass>
+        <inertia><ixx>9.75e-06</ixx><ixy>0</ixy><ixz>0</ixz>
+        <iyy>0.000273</iyy><iyz>0</iyz><izz>0.000274</izz></inertia>
+      </inertial>
+      <visual name="v"><geometry><cylinder><radius>0.165</radius><length>0.004</length></cylinder></geometry>
+        <material><ambient>0.05 0.05 0.05 1</ambient><diffuse>0.05 0.05 0.05 1</diffuse></material>
+      </visual>
+      <collision name="c"><geometry><cylinder><radius>0.165</radius><length>0.005</length></cylinder></geometry>
+        <surface><contact><ode><min_depth>0.005</min_depth></ode></contact></surface>
+      </collision>
+    </link>
+    <joint name="rotor_0_joint" type="revolute">
+      <child>rotor_0</child><parent>base_link</parent>
+      <axis><xyz>0 0 -1</xyz><limit><lower>-1e+16</lower><upper>1e+16</upper></limit>
+      <dynamics><spring_reference>0</spring_reference><spring_stiffness>0</spring_stiffness></dynamics></axis>
+    </joint>
+
+    <link name="rotor_1"><pose>0.325 0.325 0.118 0 0 0</pose>
+      <inertial><mass>0.030</mass><inertia><ixx>9.75e-06</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.000273</iyy><iyz>0</iyz><izz>0.000274</izz></inertia></inertial>
+      <visual name="v"><geometry><cylinder><radius>0.165</radius><length>0.004</length></cylinder></geometry><material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+      <collision name="c"><geometry><cylinder><radius>0.165</radius><length>0.005</length></cylinder></geometry></collision>
+    </link>
+    <joint name="rotor_1_joint" type="revolute"><child>rotor_1</child><parent>base_link</parent>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e+16</lower><upper>1e+16</upper></limit>
+      <dynamics><spring_reference>0</spring_reference><spring_stiffness>0</spring_stiffness></dynamics></axis></joint>
+
+    <link name="rotor_2"><pose>-0.325 -0.325 0.118 0 0 0</pose>
+      <inertial><mass>0.030</mass><inertia><ixx>9.75e-06</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.000273</iyy><iyz>0</iyz><izz>0.000274</izz></inertia></inertial>
+      <visual name="v"><geometry><cylinder><radius>0.165</radius><length>0.004</length></cylinder></geometry><material><ambient>0.05 0.05 0.05 1</ambient><diffuse>0.05 0.05 0.05 1</diffuse></material></visual>
+      <collision name="c"><geometry><cylinder><radius>0.165</radius><length>0.005</length></cylinder></geometry></collision>
+    </link>
+    <joint name="rotor_2_joint" type="revolute"><child>rotor_2</child><parent>base_link</parent>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e+16</lower><upper>1e+16</upper></limit>
+      <dynamics><spring_reference>0</spring_reference><spring_stiffness>0</spring_stiffness></dynamics></axis></joint>
+
+    <link name="rotor_3"><pose>-0.325 0.325 0.118 0 0 0</pose>
+      <inertial><mass>0.030</mass><inertia><ixx>9.75e-06</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.000273</iyy><iyz>0</iyz><izz>0.000274</izz></inertia></inertial>
+      <visual name="v"><geometry><cylinder><radius>0.165</radius><length>0.004</length></cylinder></geometry><material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+      <collision name="c"><geometry><cylinder><radius>0.165</radius><length>0.005</length></cylinder></geometry></collision>
+    </link>
+    <joint name="rotor_3_joint" type="revolute"><child>rotor_3</child><parent>base_link</parent>
+      <axis><xyz>0 0 -1</xyz><limit><lower>-1e+16</lower><upper>1e+16</upper></limit>
+      <dynamics><spring_reference>0</spring_reference><spring_stiffness>0</spring_stiffness></dynamics></axis></joint>
+
+    <!-- ================================================================ -->
+    <!-- SPRAY ARM (fixed to body)                                        -->
+    <!-- ================================================================ -->
+    <link name="spray_arm_base">
+      <pose>0.50 0 0.095 0 0 0</pose>
+      <inertial><mass>0.140</mass>
+        <inertia><ixx>0.00003</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.00060</iyy><iyz>0</iyz><izz>0.00060</izz></inertia>
+      </inertial>
+      <visual name="main_tube">
+        <geometry><cylinder><radius>0.009</radius><length>0.400</length></cylinder></geometry>
+        <material><ambient>0.05 0.05 0.05 1</ambient><diffuse>0.05 0.05 0.05 1</diffuse></material>
+      </visual>
+      <visual name="mount_tip">
+        <pose>0.190 0 0 0 0 0</pose>
+        <geometry><box><size>0.030 0.030 0.030</size></box></geometry>
+        <material><ambient>0.75 0.75 0.80 1</ambient><diffuse>0.75 0.75 0.80 1</diffuse></material>
+      </visual>
+      <collision name="arm_col">
+        <geometry><cylinder><radius>0.012</radius><length>0.410</length></cylinder></geometry>
+      </collision>
+    </link>
+    <joint name="spray_arm_joint" type="fixed">
+      <child>spray_arm_base</child><parent>base_link</parent>
+    </joint>
+
+    <!-- ================================================================ -->
+    <!-- PTU PAN LINK — REVOLUTE ±90° Z axis                             -->
+    <!-- ================================================================ -->
+    <link name="ptu_pan_link">
+      <pose>0.70 0 0.095 0 0 0</pose>
+      <inertial><mass>0.055</mass>
+        <inertia><ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.00002</iyy><iyz>0</iyz><izz>0.00002</izz></inertia>
+      </inertial>
+      <visual name="pan_servo">
+        <geometry><box><size>0.032 0.050 0.040</size></box></geometry>
+        <material><ambient>0.4 0.4 0.4 1</ambient><diffuse>0.4 0.4 0.4 1</diffuse></material>
+      </visual>
+      <collision name="pan_col">
+        <geometry><box><size>0.035 0.055 0.045</size></box></geometry>
+      </collision>
+    </link>
+    <joint name="ptu_pan_joint" type="revolute">
+      <child>ptu_pan_link</child>
+      <parent>spray_arm_base</parent>
+      <pose>0.190 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.5708</lower>
+          <upper>1.5708</upper>
+          <effort>1.5</effort>
+          <velocity>6.283</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.10</damping>
+          <friction>0.05</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+
+    <!-- ================================================================ -->
+    <!-- PTU TILT LINK — REVOLUTE ±45° Y axis                            -->
+    <!-- ================================================================ -->
+    <link name="ptu_tilt_link">
+      <pose>0.75 0 0.095 0 0 0</pose>
+      <inertial><mass>0.075</mass>
+        <inertia><ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.00002</iyy><iyz>0</iyz><izz>0.00002</izz></inertia>
+      </inertial>
+      <visual name="tilt_servo">
+        <geometry><box><size>0.050 0.032 0.040</size></box></geometry>
+        <material><ambient>0.4 0.4 0.4 1</ambient><diffuse>0.4 0.4 0.4 1</diffuse></material>
+      </visual>
+      <collision name="tilt_col">
+        <geometry><box><size>0.055 0.035 0.045</size></box></geometry>
+      </collision>
+    </link>
+    <joint name="ptu_tilt_joint" type="revolute">
+      <child>ptu_tilt_link</child>
+      <parent>ptu_pan_link</parent>
+      <pose>0.040 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-0.7854</lower>
+          <upper>0.7854</upper>
+          <effort>1.5</effort>
+          <velocity>6.283</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.10</damping>
+          <friction>0.05</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+
+    <!-- ================================================================ -->
+    <!-- SPRAY GUN LINK                                                   -->
+    <!-- ================================================================ -->
+    <link name="spray_gun_link">
+      <pose>0.813 0 0.095 0 0 0</pose>
+      <inertial><mass>0.180</mass>
+        <inertia><ixx>0.00008</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.00008</iyy><iyz>0</iyz><izz>0.00004</izz></inertia>
+      </inertial>
+      <visual name="gun_body">
+        <pose>0.030 0 0 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.018</radius><length>0.060</length></cylinder></geometry>
+        <material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.25 0.25 0.25 1</diffuse></material>
+      </visual>
+      <visual name="nozzle">
+        <pose>0.063 0 0 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.012</radius><length>0.012</length></cylinder></geometry>
+        <material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material>
+      </visual>
+      <visual name="spray_cone">
+        <pose>0.090 0 0 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.030</radius><length>0.002</length></cylinder></geometry>
+        <material><ambient>1 1 1 0.4</ambient><diffuse>1 1 1 0.4</diffuse></material>
+      </visual>
+      <collision name="gun_col">
+        <pose>0.030 0 0 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.022</radius><length>0.075</length></geometry>
+      </collision>
+    </link>
+    <joint name="spray_gun_joint" type="fixed">
+      <child>spray_gun_link</child>
+      <parent>ptu_tilt_link</parent>
+      <pose>0.030 0 0 0 0 0</pose>
+    </joint>
+
+    <!-- Nozzle valve (aperture control) -->
+    <link name="nozzle_aperture_link">
+      <pose>0.876 0 0.095 0 0 0</pose>
+      <inertial><mass>0.015</mass>
+        <inertia><ixx>0.000002</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.000002</iyy><iyz>0</iyz><izz>0.000002</izz></inertia>
+      </inertial>
+      <visual name="valve">
+        <pose>0 0 0 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.008</radius><length>0.008</length></cylinder></geometry>
+        <material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material>
+      </visual>
+    </link>
+    <joint name="nozzle_valve_joint" type="revolute">
+      <child>nozzle_aperture_link</child>
+      <parent>spray_gun_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>0.0</lower><upper>0.5236</upper><effort>0.5</effort><velocity>2.0</velocity></limit>
+        <dynamics><damping>0.01</damping><friction>0.01</friction>
+        <spring_reference>0</spring_reference><spring_stiffness>0</spring_stiffness></dynamics>
+      </axis>
+    </joint>
+
+    <!-- ================================================================ -->
+    <!-- GAZEBO HARMONIC PLUGINS                                          -->
+    <!-- ================================================================ -->
+
+    <!-- Sensors system (activates all <sensor> tags) -->
+    <plugin
+      filename="gz-sim-sensors-system"
+      name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- IMU -->
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+
+    <!-- NavSat (GPS) -->
+    <plugin filename="gz-sim-navsat-system" name="gz::sim::systems::NavSat"/>
+
+    <!-- Magnetometer -->
+    <plugin filename="gz-sim-magnetometer-system" name="gz::sim::systems::Magnetometer"/>
+
+    <!-- Air pressure (barometer) -->
+    <plugin filename="gz-sim-air-pressure-system" name="gz::sim::systems::AirPressure"/>
+
+    <!-- Quadrotor motor model (4 rotors) -->
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>academic_ptu_spray_drone</robotNamespace>
+      <jointName>rotor_0_joint</jointName><linkName>rotor_0</linkName>
+      <turningDirection>cw</turningDirection><timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown><maxRotVelocity>838</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant><momentConstant>0.016</momentConstant>
+      <motorNumber>0</motorNumber><rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>academic_ptu_spray_drone</robotNamespace>
+      <jointName>rotor_1_joint</jointName><linkName>rotor_1</linkName>
+      <turningDirection>ccw</turningDirection><timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown><maxRotVelocity>838</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant><momentConstant>0.016</momentConstant>
+      <motorNumber>1</motorNumber><rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>academic_ptu_spray_drone</robotNamespace>
+      <jointName>rotor_2_joint</jointName><linkName>rotor_2</linkName>
+      <turningDirection>ccw</turningDirection><timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown><maxRotVelocity>838</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant><momentConstant>0.016</momentConstant>
+      <motorNumber>2</motorNumber><rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>academic_ptu_spray_drone</robotNamespace>
+      <jointName>rotor_3_joint</jointName><linkName>rotor_3</linkName>
+      <turningDirection>cw</turningDirection><timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown><maxRotVelocity>838</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant><momentConstant>0.016</momentConstant>
+      <motorNumber>3</motorNumber><rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+    </plugin>
+
+    <!-- Multicopter vehicle default -->
+    <plugin filename="gz-sim-multicopter-control-system" name="gz::sim::systems::MulticopterVehicleDefault">
+      <robotNamespace>academic_ptu_spray_drone</robotNamespace>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+    </plugin>
+
+    <!-- ================================================================ -->
+    <!-- PTU JOINT POSITION CONTROLLER (Harmonic)                        -->
+    <!-- Replaces the ros_gz_bridge joint command topics.                 -->
+    <!-- Subscribes to:                                                   -->
+    <!--   /model/academic_ptu_spray_drone/joint/ptu_pan_joint/cmd_pos   -->
+    <!--   /model/academic_ptu_spray_drone/joint/ptu_tilt_joint/cmd_pos  -->
+    <!-- ================================================================ -->
+    <plugin
+      filename="gz-sim-joint-position-controller-system"
+      name="gz::sim::systems::JointPositionController">
+      <joint_name>ptu_pan_joint</joint_name>
+      <topic>/model/academic_ptu_spray_drone/joint/ptu_pan_joint/cmd_pos</topic>
+      <p_gain>10</p_gain>
+      <i_gain>0.01</i_gain>
+      <d_gain>0.1</d_gain>
+      <i_max>1</i_max>
+      <i_min>-1</i_min>
+      <cmd_max>1.5</cmd_max>
+      <cmd_min>-1.5</cmd_min>
+    </plugin>
+
+    <plugin
+      filename="gz-sim-joint-position-controller-system"
+      name="gz::sim::systems::JointPositionController">
+      <joint_name>ptu_tilt_joint</joint_name>
+      <topic>/model/academic_ptu_spray_drone/joint/ptu_tilt_joint/cmd_pos</topic>
+      <p_gain>10</p_gain>
+      <i_gain>0.01</i_gain>
+      <d_gain>0.1</d_gain>
+      <i_max>1</i_max>
+      <i_min>-1</i_min>
+      <cmd_max>1.5</cmd_max>
+      <cmd_min>-1.5</cmd_min>
+    </plugin>
+
+    <plugin
+      filename="gz-sim-joint-position-controller-system"
+      name="gz::sim::systems::JointPositionController">
+      <joint_name>nozzle_valve_joint</joint_name>
+      <topic>/model/academic_ptu_spray_drone/joint/nozzle_valve_joint/cmd_pos</topic>
+      <p_gain>5</p_gain>
+      <i_gain>0.01</i_gain>
+      <d_gain>0.05</d_gain>
+      <cmd_max>0.5236</cmd_max>
+      <cmd_min>0.0</cmd_min>
+    </plugin>
+
+    <!-- Joint state publisher (publishes all joint positions) -->
+    <plugin
+      filename="gz-sim-joint-state-publisher-system"
+      name="gz::sim::systems::JointStatePublisher">
+      <topic>/model/academic_ptu_spray_drone/joint_states</topic>
+      <joint_name>ptu_pan_joint</joint_name>
+      <joint_name>ptu_tilt_joint</joint_name>
+      <joint_name>nozzle_valve_joint</joint_name>
+    </plugin>
+
+  </model>
+</sdf>

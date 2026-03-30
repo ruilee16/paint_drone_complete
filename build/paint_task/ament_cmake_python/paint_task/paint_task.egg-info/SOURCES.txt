@@ -1,0 +1,11 @@
+setup.py
+paint_task/__init__.py
+paint_task.egg-info/PKG-INFO
+paint_task.egg-info/SOURCES.txt
+paint_task.egg-info/dependency_links.txt
+paint_task.egg-info/top_level.txt
+paint_task/nodes/__init__.py
+paint_task/nodes/paint_task_executor.py
+paint_task/nodes/task_ui.py
+paint_task/nodes/visual_spray_painter.py
+paint_task/nodes/wall_identifier.py

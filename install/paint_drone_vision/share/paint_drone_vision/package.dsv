@@ -1,0 +1,11 @@
+source;share/paint_drone_vision/hook/cmake_prefix_path.ps1
+source;share/paint_drone_vision/hook/cmake_prefix_path.dsv
+source;share/paint_drone_vision/hook/cmake_prefix_path.sh
+source;share/paint_drone_vision/hook/pythonpath.ps1
+source;share/paint_drone_vision/hook/pythonpath.dsv
+source;share/paint_drone_vision/hook/pythonpath.sh
+source;share/paint_drone_vision/local_setup.bash
+source;share/paint_drone_vision/local_setup.dsv
+source;share/paint_drone_vision/local_setup.ps1
+source;share/paint_drone_vision/local_setup.sh
+source;share/paint_drone_vision/local_setup.zsh

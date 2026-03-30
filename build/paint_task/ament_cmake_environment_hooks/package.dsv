@@ -1,0 +1,4 @@
+source;share/paint_task/local_setup.bash
+source;share/paint_task/local_setup.dsv
+source;share/paint_task/local_setup.sh
+source;share/paint_task/local_setup.zsh

@@ -1,0 +1,448 @@
+<?xml version="1.0" ?>
+<!--
+  model_A_commercial/model.sdf — Gazebo Harmonic (gz-sim 8)
+  ===========================================================
+  Commercial tethered hexarotor spray drone.
+  ROS 2 Jazzy + Gazebo Harmonic target.
+
+  Harmonic plugin changes (ALL libgazebo_*.so removed):
+    libgazebo_motor_model.so          → gz-sim-multicopter-motor-model-system
+    libgazebo_multirotor_base.so      → gz-sim-multicopter-motor-model-system (same system handles base)
+    libgazebo_imu_plugin.so           → gz-sim-imu-system
+    libgazebo_gps_plugin.so           → gz-sim-navsat-system
+    libgazebo_magnetometer_plugin.so  → gz-sim-magnetometer-system
+    libgazebo_barometer_plugin.so     → gz-sim-air-pressure-system
+    libgazebo_ros_ray_sensor.so       → gz-sim-sensors-system  (publishes on gz transport)
+                                        then bridged to ROS 2 by ros_gz_bridge
+
+  Motor topics: /model/commercial_spray_drone/command/motor_speed  (gz transport)
+  Sensor topics bridged to ROS 2 via ros_gz_bridge config.
+-->
+<sdf version="1.10">
+  <model name="commercial_spray_drone">
+
+    <!-- ================================================================ -->
+    <!-- BASE LINK                                                         -->
+    <!-- ================================================================ -->
+    <link name="base_link">
+      <pose>0 0 0.1 0 0 0</pose>
+
+      <inertial>
+        <mass>6.5</mass>
+        <inertia>
+          <ixx>0.1200</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.1200</iyy><iyz>0</iyz>
+          <izz>0.2200</izz>
+        </inertia>
+      </inertial>
+
+      <!-- Body plate -->
+      <visual name="body_plate">
+        <geometry><box><size>0.20 0.20 0.02</size></box></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
+      </visual>
+      <!-- Electronics stack -->
+      <visual name="electronics">
+        <pose>0 0 0.04 0 0 0</pose>
+        <geometry><box><size>0.12 0.12 0.06</size></box></geometry>
+        <material><ambient>0.15 0.15 0.15 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material>
+      </visual>
+      <!-- Tether connector -->
+      <visual name="tether_conn">
+        <pose>0 0 0.09 0 0 0</pose>
+        <geometry><cylinder><radius>0.025</radius><length>0.04</length></cylinder></geometry>
+        <material><ambient>0.9 0.4 0 1</ambient><diffuse>0.9 0.4 0 1</diffuse></material>
+      </visual>
+      <!-- Tether cable visual -->
+      <visual name="tether_cable">
+        <pose>0 0 0.35 0 0 0</pose>
+        <geometry><cylinder><radius>0.008</radius><length>0.50</length></cylinder></geometry>
+        <material><ambient>0.1 0.3 0.8 0.6</ambient><diffuse>0.1 0.3 0.8 0.6</diffuse></material>
+      </visual>
+
+      <collision name="base_col">
+        <geometry><box><size>0.22 0.22 0.08</size></box></geometry>
+      </collision>
+
+      <!-- ============================================================ -->
+      <!-- IMU sensor — Harmonic: gz-sim-imu-system handles publishing  -->
+      <!-- Topics appear at /model/commercial_spray_drone/imu on gz transport -->
+      <!-- Bridged to /imu/data_raw via ros_gz_bridge                   -->
+      <!-- ============================================================ -->
+      <sensor name="imu_sensor" type="imu">
+        <always_on>true</always_on>
+        <update_rate>250</update_rate>
+        <imu>
+          <angular_velocity>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.009</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.009</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.009</stddev></noise></z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.021</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.021</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.021</stddev></noise></z>
+          </linear_acceleration>
+        </imu>
+        <!-- Harmonic: topic is on gz transport; bridged by ros_gz_bridge -->
+        <topic>/model/commercial_spray_drone/imu</topic>
+      </sensor>
+
+      <!-- ============================================================ -->
+      <!-- GPS / NavSat                                                  -->
+      <!-- ============================================================ -->
+      <sensor name="navsat_sensor" type="navsat">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <topic>/model/commercial_spray_drone/navsat</topic>
+      </sensor>
+
+      <!-- ============================================================ -->
+      <!-- Magnetometer                                                  -->
+      <!-- ============================================================ -->
+      <sensor name="magnetometer_sensor" type="magnetometer">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <topic>/model/commercial_spray_drone/magnetometer</topic>
+        <magnetometer>
+          <x><noise type="gaussian"><mean>0</mean><stddev>0.0004</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>0.0004</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>0.0004</stddev></noise></z>
+        </magnetometer>
+      </sensor>
+
+      <!-- ============================================================ -->
+      <!-- Air pressure (barometer)                                     -->
+      <!-- ============================================================ -->
+      <sensor name="air_pressure_sensor" type="air_pressure">
+        <always_on>true</always_on>
+        <update_rate>50</update_rate>
+        <topic>/model/commercial_spray_drone/air_pressure</topic>
+        <air_pressure>
+          <pressure>
+            <noise type="gaussian"><mean>0</mean><stddev>0.01</stddev></noise>
+          </pressure>
+        </air_pressure>
+      </sensor>
+
+      <!-- ============================================================ -->
+      <!-- 2D Laser scan (wall detection, 360°)                         -->
+      <!-- Harmonic: sensor publishes on gz transport topic             -->
+      <!-- Bridged to /scan by ros_gz_bridge                            -->
+      <!-- ============================================================ -->
+      <sensor name="laser_scan" type="gpu_lidar">
+        <pose>0.05 0 0.02 0 0 0</pose>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <update_rate>20</update_rate>
+        <topic>/model/commercial_spray_drone/scan</topic>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>360</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>1</samples>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.10</min>
+            <max>12.0</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.02</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+
+      <!-- ============================================================ -->
+      <!-- 1D LiDAR (forward wall standoff distance)                    -->
+      <!-- ============================================================ -->
+      <sensor name="wall_lidar" type="gpu_lidar">
+        <pose>0.33 0 -0.02 0 0 0</pose>
+        <always_on>true</always_on>
+        <visualize>true</visualize>
+        <update_rate>50</update_rate>
+        <topic>/model/commercial_spray_drone/wall_distance</topic>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>1</samples>
+              <resolution>1</resolution>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>1</samples>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.10</min>
+            <max>15.0</max>
+            <resolution>0.005</resolution>
+          </range>
+        </lidar>
+      </sensor>
+
+      <!-- ============================================================ -->
+      <!-- Downward sonar (altitude)                                    -->
+      <!-- ============================================================ -->
+      <sensor name="sonar_down" type="gpu_lidar">
+        <pose>0 0 -0.025 0 1.5708 0</pose>
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <topic>/model/commercial_spray_drone/sonar_altitude</topic>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>1</samples><resolution>1</resolution>
+              <min_angle>0</min_angle><max_angle>0</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>1</samples>
+              <min_angle>0</min_angle><max_angle>0</max_angle>
+            </vertical>
+          </scan>
+          <range><min>0.05</min><max>5.0</max><resolution>0.01</resolution></range>
+        </lidar>
+      </sensor>
+
+    </link>
+
+    <!-- ================================================================ -->
+    <!-- HEXAROTOR ARMS + ROTORS (6, at 60° intervals)                    -->
+    <!-- ================================================================ -->
+
+    <!-- Rotor 0 — 0° (front), CCW -->
+    <link name="rotor_0">
+      <pose>0.275 0 0.12 0 0 0</pose>
+      <inertial>
+        <mass>0.025</mass>
+        <inertia><ixx>9.75e-06</ixx><ixy>0</ixy><ixz>0</ixz>
+        <iyy>0.000167</iyy><iyz>0</iyz><izz>0.000168</izz></inertia>
+      </inertial>
+      <visual name="v">
+        <geometry><cylinder><radius>0.152</radius><length>0.005</length></cylinder></geometry>
+        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+      </visual>
+      <collision name="c">
+        <geometry><cylinder><radius>0.152</radius><length>0.005</length></cylinder></geometry>
+        <surface><contact><ode><min_depth>0.005</min_depth></ode></contact></surface>
+      </collision>
+    </link>
+    <joint name="rotor_0_joint" type="revolute">
+      <child>rotor_0</child><parent>base_link</parent>
+      <axis><xyz>0 0 1</xyz>
+        <limit><lower>-1e+16</lower><upper>1e+16</upper></limit>
+        <dynamics><spring_reference>0</spring_reference><spring_stiffness>0</spring_stiffness></dynamics>
+      </axis>
+    </joint>
+
+    <!-- Rotor 1 — 60°, CW -->
+    <link name="rotor_1">
+      <pose>0.1375 0.2381 0.12 0 0 0</pose>
+      <inertial><mass>0.025</mass>
+        <inertia><ixx>9.75e-06</ixx><ixy>0</ixy><ixz>0</ixz>
+        <iyy>0.000167</iyy><iyz>0</iyz><izz>0.000168</izz></inertia>
+      </inertial>
+      <visual name="v"><geometry><cylinder><radius>0.152</radius><length>0.005</length></cylinder></geometry>
+        <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material>
+      </visual>
+      <collision name="c"><geometry><cylinder><radius>0.152</radius><length>0.005</length></cylinder></geometry></collision>
+    </link>
+    <joint name="rotor_1_joint" type="revolute">
+      <child>rotor_1</child><parent>base_link</parent>
+      <axis><xyz>0 0 -1</xyz>
+        <limit><lower>-1e+16</lower><upper>1e+16</upper></limit>
+        <dynamics><spring_reference>0</spring_reference><spring_stiffness>0</spring_stiffness></dynamics>
+      </axis>
+    </joint>
+
+    <!-- Rotors 2-5 follow same pattern (120°, 180°, 240°, 300°) -->
+    <link name="rotor_2"><pose>-0.1375 0.2381 0.12 0 0 0</pose>
+      <inertial><mass>0.025</mass><inertia><ixx>9.75e-06</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.000167</iyy><iyz>0</iyz><izz>0.000168</izz></inertia></inertial>
+      <visual name="v"><geometry><cylinder><radius>0.152</radius><length>0.005</length></cylinder></geometry><material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+      <collision name="c"><geometry><cylinder><radius>0.152</radius><length>0.005</length></cylinder></geometry></collision>
+    </link>
+    <joint name="rotor_2_joint" type="revolute"><child>rotor_2</child><parent>base_link</parent>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e+16</lower><upper>1e+16</upper></limit><dynamics><spring_reference>0</spring_reference><spring_stiffness>0</spring_stiffness></dynamics></axis></joint>
+
+    <link name="rotor_3"><pose>-0.275 0 0.12 0 0 0</pose>
+      <inertial><mass>0.025</mass><inertia><ixx>9.75e-06</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.000167</iyy><iyz>0</iyz><izz>0.000168</izz></inertia></inertial>
+      <visual name="v"><geometry><cylinder><radius>0.152</radius><length>0.005</length></cylinder></geometry><material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+      <collision name="c"><geometry><cylinder><radius>0.152</radius><length>0.005</length></cylinder></geometry></collision>
+    </link>
+    <joint name="rotor_3_joint" type="revolute"><child>rotor_3</child><parent>base_link</parent>
+      <axis><xyz>0 0 -1</xyz><limit><lower>-1e+16</lower><upper>1e+16</upper></limit><dynamics><spring_reference>0</spring_reference><spring_stiffness>0</spring_stiffness></dynamics></axis></joint>
+
+    <link name="rotor_4"><pose>-0.1375 -0.2381 0.12 0 0 0</pose>
+      <inertial><mass>0.025</mass><inertia><ixx>9.75e-06</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.000167</iyy><iyz>0</iyz><izz>0.000168</izz></inertia></inertial>
+      <visual name="v"><geometry><cylinder><radius>0.152</radius><length>0.005</length></cylinder></geometry><material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+      <collision name="c"><geometry><cylinder><radius>0.152</radius><length>0.005</length></cylinder></geometry></collision>
+    </link>
+    <joint name="rotor_4_joint" type="revolute"><child>rotor_4</child><parent>base_link</parent>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e+16</lower><upper>1e+16</upper></limit><dynamics><spring_reference>0</spring_reference><spring_stiffness>0</spring_stiffness></dynamics></axis></joint>
+
+    <link name="rotor_5"><pose>0.1375 -0.2381 0.12 0 0 0</pose>
+      <inertial><mass>0.025</mass><inertia><ixx>9.75e-06</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.000167</iyy><iyz>0</iyz><izz>0.000168</izz></inertia></inertial>
+      <visual name="v"><geometry><cylinder><radius>0.152</radius><length>0.005</length></cylinder></geometry><material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+      <collision name="c"><geometry><cylinder><radius>0.152</radius><length>0.005</length></cylinder></geometry></collision>
+    </link>
+    <joint name="rotor_5_joint" type="revolute"><child>rotor_5</child><parent>base_link</parent>
+      <axis><xyz>0 0 -1</xyz><limit><lower>-1e+16</lower><upper>1e+16</upper></limit><dynamics><spring_reference>0</spring_reference><spring_stiffness>0</spring_stiffness></dynamics></axis></joint>
+
+    <!-- ================================================================ -->
+    <!-- SPRAY ARM + NOZZLE (fixed mount)                                 -->
+    <!-- ================================================================ -->
+    <link name="spray_arm">
+      <pose>0.30 0 0.08 0 0 0</pose>
+      <inertial><mass>0.12</mass>
+        <inertia><ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.0002</iyy><iyz>0</iyz><izz>0.0002</izz></inertia>
+      </inertial>
+      <visual name="arm_tube">
+        <geometry><cylinder><radius>0.010</radius><length>0.200</length></cylinder></geometry>
+        <material><ambient>0.15 0.15 0.15 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material>
+      </visual>
+      <visual name="gun_body">
+        <pose>0.10 0 0 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.022</radius><length>0.080</length></cylinder></geometry>
+        <material><ambient>0.9 0.7 0 1</ambient><diffuse>0.9 0.7 0 1</diffuse></material>
+      </visual>
+      <visual name="nozzle_tip">
+        <pose>0.15 0 0 0 1.5708 0</pose>
+        <geometry><cylinder><radius>0.010</radius><length>0.020</length></cylinder></geometry>
+        <material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material>
+      </visual>
+      <collision name="arm_col">
+        <geometry><cylinder><radius>0.012</radius><length>0.220</length></cylinder></geometry>
+      </collision>
+    </link>
+    <joint name="spray_arm_joint" type="fixed">
+      <child>spray_arm</child><parent>base_link</parent>
+    </joint>
+
+    <!-- ================================================================ -->
+    <!-- GAZEBO HARMONIC PLUGINS                                          -->
+    <!-- ================================================================ -->
+
+    <!-- Sensors system — required to activate all <sensor> blocks above -->
+    <plugin
+      filename="gz-sim-sensors-system"
+      name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- IMU system -->
+    <plugin
+      filename="gz-sim-imu-system"
+      name="gz::sim::systems::Imu"/>
+
+    <!-- NavSat (GPS) system -->
+    <plugin
+      filename="gz-sim-navsat-system"
+      name="gz::sim::systems::NavSat"/>
+
+    <!-- Magnetometer system -->
+    <plugin
+      filename="gz-sim-magnetometer-system"
+      name="gz::sim::systems::Magnetometer"/>
+
+    <!-- Air pressure (barometer) system -->
+    <plugin
+      filename="gz-sim-air-pressure-system"
+      name="gz::sim::systems::AirPressure"/>
+
+    <!-- ================================================================ -->
+    <!-- MULTICOPTER MOTOR MODEL (Harmonic)                               -->
+    <!-- Replaces libgazebo_motor_model.so from Classic.                  -->
+    <!-- One plugin call handles ALL 6 rotors.                            -->
+    <!-- Motor speed command topic: /model/commercial_spray_drone/command/motor_speed -->
+    <!-- ================================================================ -->
+    <plugin
+      filename="gz-sim-multicopter-motor-model-system"
+      name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>commercial_spray_drone</robotNamespace>
+      <jointName>rotor_0_joint</jointName>
+      <linkName>rotor_0</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>1100</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <motorNumber>0</motorNumber>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>commercial_spray_drone</robotNamespace>
+      <jointName>rotor_1_joint</jointName><linkName>rotor_1</linkName>
+      <turningDirection>cw</turningDirection><timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown><maxRotVelocity>1100</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant><momentConstant>0.016</momentConstant>
+      <motorNumber>1</motorNumber><rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>commercial_spray_drone</robotNamespace>
+      <jointName>rotor_2_joint</jointName><linkName>rotor_2</linkName>
+      <turningDirection>ccw</turningDirection><timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown><maxRotVelocity>1100</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant><momentConstant>0.016</momentConstant>
+      <motorNumber>2</motorNumber><rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>commercial_spray_drone</robotNamespace>
+      <jointName>rotor_3_joint</jointName><linkName>rotor_3</linkName>
+      <turningDirection>cw</turningDirection><timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown><maxRotVelocity>1100</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant><momentConstant>0.016</momentConstant>
+      <motorNumber>3</motorNumber><rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>commercial_spray_drone</robotNamespace>
+      <jointName>rotor_4_joint</jointName><linkName>rotor_4</linkName>
+      <turningDirection>ccw</turningDirection><timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown><maxRotVelocity>1100</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant><momentConstant>0.016</momentConstant>
+      <motorNumber>4</motorNumber><rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>commercial_spray_drone</robotNamespace>
+      <jointName>rotor_5_joint</jointName><linkName>rotor_5</linkName>
+      <turningDirection>cw</turningDirection><timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown><maxRotVelocity>1100</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant><momentConstant>0.016</momentConstant>
+      <motorNumber>5</motorNumber><rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+    </plugin>
+
+    <!-- Multicopter vehicle default (aerodynamic drag) -->
+    <plugin
+      filename="gz-sim-multicopter-control-system"
+      name="gz::sim::systems::MulticopterVehicleDefault">
+      <robotNamespace>commercial_spray_drone</robotNamespace>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+    </plugin>
+
+  </model>
+</sdf>

@@ -1,0 +1,1 @@
+/home/ruili/paint_drone_complete/build/paint_drone_msgs/ament_cmake_export_targets/ament_cmake_export_targets-extras.cmake

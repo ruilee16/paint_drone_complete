@@ -1,0 +1,3 @@
+/home/ruili/paint_drone_complete/install/paint_drone_core/lib/paint_drone_core/offboard_control
+/home/ruili/paint_drone_complete/install/paint_drone_core/lib/paint_drone_core/mission_manager
+/home/ruili/paint_drone_complete/install/paint_drone_core/lib/paint_drone_core/spray_controller

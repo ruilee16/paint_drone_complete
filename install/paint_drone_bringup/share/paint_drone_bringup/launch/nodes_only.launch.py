@@ -1,0 +1,1 @@
+/home/ruili/paint_drone_complete/src/paint_drone_bringup/launch/nodes_only.launch.py

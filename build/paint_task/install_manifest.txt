@@ -1,0 +1,4 @@
+/home/ruili/paint_drone_complete/install/paint_task/lib/paint_task/wall_identifier
+/home/ruili/paint_drone_complete/install/paint_task/lib/paint_task/paint_task_executor
+/home/ruili/paint_drone_complete/install/paint_task/lib/paint_task/task_ui
+/home/ruili/paint_drone_complete/install/paint_task/lib/paint_task/visual_spray_painter

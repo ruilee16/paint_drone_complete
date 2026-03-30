@@ -1,0 +1,37 @@
+# paint_task/config/paint_task_params.yaml
+
+wall_identifier:
+  ros__parameters:
+    scan_complete_after_sec: 14.0   # seconds for 360° identification sweep
+    publish_rate_hz: 5.0
+
+    # Wall detection thresholds
+    wall_min_points:  8             # min laser points to register a wall
+    wall_max_gap:     0.40          # max gap (m) between points in one wall
+    wall_min_length:  0.80          # min wall length (m) to count
+    wall_max_range:   12.0          # ignore laser readings beyond this (m)
+    wall_min_range:   0.30          # ignore too-close readings
+    merge_distance:   0.60          # centroids within this (m) = same wall
+
+paint_task_executor:
+  ros__parameters:
+    tick_rate_hz: 10.0
+
+    # Flight parameters
+    takeoff_altitude_m: 1.5         # metres AGL
+    spray_standoff_m:   1.2         # metres from wall face
+    spray_altitude_m:   1.5         # NED z target during painting
+
+    # Sweep
+    sweep_duration_s:   14.0        # seconds for 360° yaw sweep
+
+    # Spray pattern
+    spray_row_height_m: 0.40        # vertical row spacing (m)
+    spray_wall_height:  2.5         # wall height to cover (m)
+    spray_overlap:      0.10        # row overlap (m)
+
+    # Tolerances
+    xy_tolerance_m:     0.30
+    alt_tolerance_m:    0.15
+    yaw_tolerance_rad:  0.10
+    prestream_count:    55          # setpoints before arm+offboard

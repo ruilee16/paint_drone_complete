@@ -1,0 +1,53 @@
+# =============================================================================
+# paint_drone_bringup/config/params.yaml
+# Central parameter file — loaded by every node at launch.
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# offboard_control node
+# ---------------------------------------------------------------------------
+offboard_control:
+  ros__parameters:
+    takeoff_altitude: -1.5        # NED metres (negative = up). Takeoff target.
+    setpoint_rate_hz: 10.0        # Hz — offboard keepalive and setpoint rate
+    arm_on_start: false           # If true, arm immediately on node start (testing only)
+
+# ---------------------------------------------------------------------------
+# mission_manager node
+# ---------------------------------------------------------------------------
+mission_manager:
+  ros__parameters:
+    default_spray_duration: 4.0   # seconds to spray if not specified in service call
+    tick_rate_hz: 5.0             # Hz — state machine update rate
+
+    # Wall navigation waypoints (NED metres).
+    # These match the paint_wall.world layout.
+    # x=North, y=East, z=Down (negative = up)
+    wall_waypoints:
+      north: [8.0,  0.0, -1.5]
+      south: [-8.0, 0.0, -1.5]
+      east:  [0.0,  8.0, -1.5]
+      west:  [0.0, -8.0, -1.5]
+
+    spray_standoff_m: 1.5         # metres to stand off from wall during spray
+    xy_tolerance_m: 0.4           # metres — "close enough" to waypoint
+    alt_tolerance_m: 0.2          # metres — "close enough" to target altitude
+    prestream_count: 55           # setpoints to stream before requesting offboard mode
+
+# ---------------------------------------------------------------------------
+# spray_controller node
+# ---------------------------------------------------------------------------
+spray_controller:
+  ros__parameters:
+    default_duration: 4.0         # seconds (used if payload doesn't specify)
+    simulate_hardware_delay: 0.1  # seconds — mimics real valve response lag
+
+# ---------------------------------------------------------------------------
+# wall_detector node
+# ---------------------------------------------------------------------------
+wall_detector:
+  ros__parameters:
+    forward_arc_deg: 30.0         # half-angle of detection cone (degrees)
+    min_range: 0.3                # metres — ignore too-close readings (own body)
+    max_range: 15.0               # metres — ignore out-of-range readings
+    publish_rate_hz: 10.0         # Hz — wall_info publish rate

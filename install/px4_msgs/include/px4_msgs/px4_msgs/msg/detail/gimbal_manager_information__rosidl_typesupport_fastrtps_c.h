@@ -1,0 +1,1 @@
+/home/ruili/paint_drone_complete/build/px4_msgs/rosidl_typesupport_fastrtps_c/px4_msgs/msg/detail/gimbal_manager_information__rosidl_typesupport_fastrtps_c.h

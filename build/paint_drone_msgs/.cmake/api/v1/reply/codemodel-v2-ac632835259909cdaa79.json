@@ -1,0 +1,242 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-c6d42c019813a2d178a6.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.20"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18
+					]
+				},
+				{
+					"build" : "paint_drone_msgs__py",
+					"jsonFile" : "directory-paint_drone_msgs__py-2fcf7d83fd9319ab26c7.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.20"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "/home/ruili/paint_drone_complete/build/paint_drone_msgs/paint_drone_msgs__py",
+					"targetIndexes" : 
+					[
+						4
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0,
+						1
+					],
+					"name" : "paint_drone_msgs",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_build_paint_drone_msgs_egg::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_build_paint_drone_msgs_egg-836d71e613011f931ef3.json",
+					"name" : "ament_cmake_python_build_paint_drone_msgs_egg",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_symlink_paint_drone_msgs::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_symlink_paint_drone_msgs-314aa27d9be9832fd200.json",
+					"name" : "ament_cmake_python_symlink_paint_drone_msgs",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paint_drone_msgs::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paint_drone_msgs-2beddd79a602fa867017.json",
+					"name" : "paint_drone_msgs",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paint_drone_msgs__cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paint_drone_msgs__cpp-6f2bde8f652fea365eff.json",
+					"name" : "paint_drone_msgs__cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "paint_drone_msgs__py::@13ae19aaa629b6e186d1",
+					"jsonFile" : "target-paint_drone_msgs__py-6c399b64a4fb78349e77.json",
+					"name" : "paint_drone_msgs__py",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paint_drone_msgs__rosidl_generator_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paint_drone_msgs__rosidl_generator_c-84ee85660aa241f601e4.json",
+					"name" : "paint_drone_msgs__rosidl_generator_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paint_drone_msgs__rosidl_generator_py::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paint_drone_msgs__rosidl_generator_py-b5177f928685144335ae.json",
+					"name" : "paint_drone_msgs__rosidl_generator_py",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paint_drone_msgs__rosidl_generator_type_description::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paint_drone_msgs__rosidl_generator_type_description-d70ad2fa6173e5e33d3e.json",
+					"name" : "paint_drone_msgs__rosidl_generator_type_description",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paint_drone_msgs__rosidl_typesupport_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paint_drone_msgs__rosidl_typesupport_c-8999881aada593bcdfb9.json",
+					"name" : "paint_drone_msgs__rosidl_typesupport_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paint_drone_msgs__rosidl_typesupport_cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paint_drone_msgs__rosidl_typesupport_cpp-9dc7b0d2a6af2e5b2857.json",
+					"name" : "paint_drone_msgs__rosidl_typesupport_cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paint_drone_msgs__rosidl_typesupport_fastrtps_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paint_drone_msgs__rosidl_typesupport_fastrtps_c-bfa69696bd71a6956d5d.json",
+					"name" : "paint_drone_msgs__rosidl_typesupport_fastrtps_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paint_drone_msgs__rosidl_typesupport_fastrtps_cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paint_drone_msgs__rosidl_typesupport_fastrtps_cpp-2fe29f804955ffabce3f.json",
+					"name" : "paint_drone_msgs__rosidl_typesupport_fastrtps_cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paint_drone_msgs__rosidl_typesupport_introspection_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paint_drone_msgs__rosidl_typesupport_introspection_c-16018f0d5cce76696da7.json",
+					"name" : "paint_drone_msgs__rosidl_typesupport_introspection_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paint_drone_msgs__rosidl_typesupport_introspection_cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paint_drone_msgs__rosidl_typesupport_introspection_cpp-861c17f6031dc37e1299.json",
+					"name" : "paint_drone_msgs__rosidl_typesupport_introspection_cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paint_drone_msgs_s__rosidl_typesupport_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paint_drone_msgs_s__rosidl_typesupport_c-365b553356e99e275b58.json",
+					"name" : "paint_drone_msgs_s__rosidl_typesupport_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paint_drone_msgs_s__rosidl_typesupport_fastrtps_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paint_drone_msgs_s__rosidl_typesupport_fastrtps_c-4e26258056ac66cf4d01.json",
+					"name" : "paint_drone_msgs_s__rosidl_typesupport_fastrtps_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paint_drone_msgs_s__rosidl_typesupport_introspection_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paint_drone_msgs_s__rosidl_typesupport_introspection_c-a744e94015ee37bf4d57.json",
+					"name" : "paint_drone_msgs_s__rosidl_typesupport_introspection_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paint_drone_msgs_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paint_drone_msgs_uninstall-89e9c3ff987f5658250f.json",
+					"name" : "paint_drone_msgs_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-723952001b37afe563a6.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/ruili/paint_drone_complete/build/paint_drone_msgs",
+		"source" : "/home/ruili/paint_drone_complete/src/paint_drone_msgs"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

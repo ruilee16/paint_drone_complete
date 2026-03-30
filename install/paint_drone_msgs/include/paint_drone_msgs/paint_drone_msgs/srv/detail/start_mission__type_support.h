@@ -1,0 +1,1 @@
+/home/ruili/paint_drone_complete/build/paint_drone_msgs/rosidl_generator_c/paint_drone_msgs/srv/detail/start_mission__type_support.h

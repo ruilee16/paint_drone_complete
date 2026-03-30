@@ -1,0 +1,1 @@
+/home/ruili/paint_drone_complete/build/paint_drone_msgs/rosidl_typesupport_introspection_c/paint_drone_msgs/msg/rosidl_typesupport_introspection_c__visibility_control.h

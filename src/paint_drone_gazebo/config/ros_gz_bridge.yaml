@@ -1,0 +1,112 @@
+# config/ros_gz_bridge.yaml
+# ===========================
+# ros_gz_bridge configuration for ROS 2 Jazzy + Gazebo Harmonic (gz-sim 8).
+#
+# IMPORTANT change from Humble / Gazebo Classic:
+#   Humble used:  ignition.msgs.* or gazebo.msgs.*
+#   Jazzy uses:   gz.msgs.*              ← new namespace in Gazebo Harmonic
+#
+# Direction syntax:
+#   GZ_TO_ROS  — Gazebo publishes → ROS 2 subscribes
+#   ROS_TO_GZ  — ROS 2 publishes  → Gazebo subscribes
+#   BIDIRECTIONAL — both directions
+#
+# Run with:
+#   ros2 run ros_gz_bridge parameter_bridge \
+#     --ros-args -p config_file:=/path/to/ros_gz_bridge.yaml
+
+# ── Simulation clock ──────────────────────────────────────────────────────────
+- gz_topic_name:  "/clock"
+  ros_topic_name: "/clock"
+  gz_type:  "gz.msgs.Clock"
+  ros_type: "rosgraph_msgs/msg/Clock"
+  direction: GZ_TO_ROS
+
+# ── IMU ───────────────────────────────────────────────────────────────────────
+- gz_topic_name:  "/imu"
+  ros_topic_name: "/imu/data_raw"
+  gz_type:  "gz.msgs.IMU"
+  ros_type: "sensor_msgs/msg/Imu"
+  direction: GZ_TO_ROS
+
+# ── 2D Laser scan (wall detector) ────────────────────────────────────────────
+- gz_topic_name:  "/scan"
+  ros_topic_name: "/scan"
+  gz_type:  "gz.msgs.LaserScan"
+  ros_type: "sensor_msgs/msg/LaserScan"
+  direction: GZ_TO_ROS
+
+# ── 1D wall standoff range ────────────────────────────────────────────────────
+- gz_topic_name:  "/wall_distance"
+  ros_topic_name: "/wall_distance"
+  gz_type:  "gz.msgs.LaserScan"
+  ros_type: "sensor_msgs/msg/Range"
+  direction: GZ_TO_ROS
+
+# ── Altitude sonar ────────────────────────────────────────────────────────────
+- gz_topic_name:  "/sonar/altitude"
+  ros_topic_name: "/sonar/altitude"
+  gz_type:  "gz.msgs.LaserScan"
+  ros_type: "sensor_msgs/msg/Range"
+  direction: GZ_TO_ROS
+
+# ── Depth camera — RGB image (Model B) ───────────────────────────────────────
+- gz_topic_name:  "/camera/color/image_raw"
+  ros_topic_name: "/camera/color/image_raw"
+  gz_type:  "gz.msgs.Image"
+  ros_type: "sensor_msgs/msg/Image"
+  direction: GZ_TO_ROS
+
+# ── Depth camera — depth image (Model B) ─────────────────────────────────────
+- gz_topic_name:  "/camera/depth/image_raw"
+  ros_topic_name: "/camera/depth/image_raw"
+  gz_type:  "gz.msgs.Image"
+  ros_type: "sensor_msgs/msg/Image"
+  direction: GZ_TO_ROS
+
+# ── Depth camera — point cloud (Model B) ─────────────────────────────────────
+- gz_topic_name:  "/camera/depth/points"
+  ros_topic_name: "/camera/depth/points"
+  gz_type:  "gz.msgs.PointCloudPacked"
+  ros_type: "sensor_msgs/msg/PointCloud2"
+  direction: GZ_TO_ROS
+
+# ── Stereo camera (Model B) ───────────────────────────────────────────────────
+- gz_topic_name:  "/stereo/left/image_raw"
+  ros_topic_name: "/stereo/left/image_raw"
+  gz_type:  "gz.msgs.Image"
+  ros_type: "sensor_msgs/msg/Image"
+  direction: GZ_TO_ROS
+
+# ── Gazebo model states (ground truth for debugging) ─────────────────────────
+- gz_topic_name:  "/world/paint_wall_world/pose/info"
+  ros_topic_name: "/gazebo/model_states"
+  gz_type:  "gz.msgs.Pose_V"
+  ros_type: "tf2_msgs/msg/TFMessage"
+  direction: GZ_TO_ROS
+
+# ── PTU joint commands (ROS 2 → Gazebo, Model B only) ────────────────────────
+- gz_topic_name:  "/model/academic_ptu_spray_drone/joint/ptu_pan_joint/cmd_pos"
+  ros_topic_name: "/ptu_pan_cmd"
+  gz_type:  "gz.msgs.Double"
+  ros_type: "std_msgs/msg/Float64"
+  direction: ROS_TO_GZ
+
+- gz_topic_name:  "/model/academic_ptu_spray_drone/joint/ptu_tilt_joint/cmd_pos"
+  ros_topic_name: "/ptu_tilt_cmd"
+  gz_type:  "gz.msgs.Double"
+  ros_type: "std_msgs/msg/Float64"
+  direction: ROS_TO_GZ
+
+- gz_topic_name:  "/model/academic_ptu_spray_drone/joint/nozzle_valve_joint/cmd_pos"
+  ros_topic_name: "/nozzle_valve_cmd"
+  gz_type:  "gz.msgs.Double"
+  ros_type: "std_msgs/msg/Float64"
+  direction: ROS_TO_GZ
+
+# ── Joint states back from Gazebo (PTU position feedback) ────────────────────
+- gz_topic_name:  "/world/paint_wall_world/model/academic_ptu_spray_drone/joint_state"
+  ros_topic_name: "/joint_states"
+  gz_type:  "gz.msgs.Model"
+  ros_type: "sensor_msgs/msg/JointState"
+  direction: GZ_TO_ROS

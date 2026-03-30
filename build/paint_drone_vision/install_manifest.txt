@@ -1,0 +1,1 @@
+/home/ruili/paint_drone_complete/install/paint_drone_vision/lib/paint_drone_vision/wall_detector

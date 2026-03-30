@@ -1,0 +1,34 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from paint_drone_msgs/srv/StartMission.srv
+// generated code does not contain a copyright notice
+
+
+module paint_drone_msgs {
+  module srv {
+    @verbatim (language="comment", text=
+      "paint_drone_msgs/srv/StartMission.srv" "\n"
+      "Called by the user (CLI or GUI) to kick off an autonomous painting mission.")
+    struct StartMission_Request {
+      @verbatim (language="comment", text=
+        "logical wall name: 'north', 'south', 'east', 'west'")
+      string target_wall;
+
+      @verbatim (language="comment", text=
+        "seconds to spray (0 = use default from params)")
+      float spray_duration;
+
+      @verbatim (language="comment", text=
+        "optional: color label for logging (e.g. 'red')")
+      string color;
+    };
+    struct StartMission_Response {
+      @verbatim (language="comment", text=
+        "true if mission was queued")
+      boolean accepted;
+
+      @verbatim (language="comment", text=
+        "human-readable status message")
+      string message;
+    };
+  };
+};

@@ -1,0 +1,4 @@
+source;share/paint_drone_vision/local_setup.bash
+source;share/paint_drone_vision/local_setup.dsv
+source;share/paint_drone_vision/local_setup.sh
+source;share/paint_drone_vision/local_setup.zsh

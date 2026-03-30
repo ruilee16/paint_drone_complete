@@ -1,0 +1,63 @@
+[0.007s] Invoking command in '/home/ruili/paint_drone_complete/build/paint_drone_vision': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ruili/paint_drone_complete/install/paint_drone_gazebo:/home/ruili/paint_drone_complete/install/paint_drone_bringup:/home/ruili/paint_drone_complete/install/paint_drone_core:/home/ruili/paint_drone_complete/install/paint_task:/home/ruili/paint_drone_complete/install/paint_drone_vision:/home/ruili/ros2_ws/install/terrain_mapping_drone_control:/home/ruili/ros2_ws/install/terrain_mapping:/home/ruili/ros2_ws/install/terrain_map:/home/ruili/ros2_ws/install/drone_test_pkg:/home/ruili/install/first_order_boustrophedon_navigator:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/ruili/paint_drone_complete/src/paint_drone_vision -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/ruili/paint_drone_complete/install/paint_drone_vision
+[0.036s] -- The C compiler identification is GNU 13.3.0
+[0.060s] -- The CXX compiler identification is GNU 13.3.0
+[0.067s] -- Detecting C compiler ABI info
+[0.103s] -- Detecting C compiler ABI info - done
+[0.107s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.107s] -- Detecting C compile features
+[0.107s] -- Detecting C compile features - done
+[0.111s] -- Detecting CXX compiler ABI info
+[0.149s] -- Detecting CXX compiler ABI info - done
+[0.154s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.154s] -- Detecting CXX compile features
+[0.154s] -- Detecting CXX compile features - done
+[0.156s] -- Found ament_cmake: 2.5.5 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.230s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[0.265s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.380s] -- Configuring done (0.4s)
+[0.383s] -- Generating done (0.0s)
+[0.384s] -- Build files have been written to: /home/ruili/paint_drone_complete/build/paint_drone_vision
+[0.387s] Invoked command in '/home/ruili/paint_drone_complete/build/paint_drone_vision' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ruili/paint_drone_complete/install/paint_drone_gazebo:/home/ruili/paint_drone_complete/install/paint_drone_bringup:/home/ruili/paint_drone_complete/install/paint_drone_core:/home/ruili/paint_drone_complete/install/paint_task:/home/ruili/paint_drone_complete/install/paint_drone_vision:/home/ruili/ros2_ws/install/terrain_mapping_drone_control:/home/ruili/ros2_ws/install/terrain_mapping:/home/ruili/ros2_ws/install/terrain_map:/home/ruili/ros2_ws/install/drone_test_pkg:/home/ruili/install/first_order_boustrophedon_navigator:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/ruili/paint_drone_complete/src/paint_drone_vision -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/ruili/paint_drone_complete/install/paint_drone_vision
+[0.388s] Invoking command in '/home/ruili/paint_drone_complete/build/paint_drone_vision': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ruili/paint_drone_complete/install/paint_drone_gazebo:/home/ruili/paint_drone_complete/install/paint_drone_bringup:/home/ruili/paint_drone_complete/install/paint_drone_core:/home/ruili/paint_drone_complete/install/paint_task:/home/ruili/paint_drone_complete/install/paint_drone_vision:/home/ruili/ros2_ws/install/terrain_mapping_drone_control:/home/ruili/ros2_ws/install/terrain_mapping:/home/ruili/ros2_ws/install/terrain_map:/home/ruili/ros2_ws/install/drone_test_pkg:/home/ruili/install/first_order_boustrophedon_navigator:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/ruili/paint_drone_complete/build/paint_drone_vision -- -j16 -l16
+[0.408s] Built target ament_cmake_python_symlink_paint_drone_vision
+[0.497s] running egg_info
+[0.498s] creating paint_drone_vision.egg-info
+[0.505s] writing paint_drone_vision.egg-info/PKG-INFO
+[0.505s] writing dependency_links to paint_drone_vision.egg-info/dependency_links.txt
+[0.505s] writing top-level names to paint_drone_vision.egg-info/top_level.txt
+[0.505s] writing manifest file 'paint_drone_vision.egg-info/SOURCES.txt'
+[0.528s] reading manifest file 'paint_drone_vision.egg-info/SOURCES.txt'
+[0.528s] writing manifest file 'paint_drone_vision.egg-info/SOURCES.txt'
+[0.542s] Built target ament_cmake_python_build_paint_drone_vision_egg
+[0.550s] Invoked command in '/home/ruili/paint_drone_complete/build/paint_drone_vision' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ruili/paint_drone_complete/install/paint_drone_gazebo:/home/ruili/paint_drone_complete/install/paint_drone_bringup:/home/ruili/paint_drone_complete/install/paint_drone_core:/home/ruili/paint_drone_complete/install/paint_task:/home/ruili/paint_drone_complete/install/paint_drone_vision:/home/ruili/ros2_ws/install/terrain_mapping_drone_control:/home/ruili/ros2_ws/install/terrain_mapping:/home/ruili/ros2_ws/install/terrain_map:/home/ruili/ros2_ws/install/drone_test_pkg:/home/ruili/install/first_order_boustrophedon_navigator:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/ruili/paint_drone_complete/build/paint_drone_vision -- -j16 -l16
+[0.550s] Invoking command in '/home/ruili/paint_drone_complete/build/paint_drone_vision': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ruili/paint_drone_complete/install/paint_drone_gazebo:/home/ruili/paint_drone_complete/install/paint_drone_bringup:/home/ruili/paint_drone_complete/install/paint_drone_core:/home/ruili/paint_drone_complete/install/paint_task:/home/ruili/paint_drone_complete/install/paint_drone_vision:/home/ruili/ros2_ws/install/terrain_mapping_drone_control:/home/ruili/ros2_ws/install/terrain_mapping:/home/ruili/ros2_ws/install/terrain_map:/home/ruili/ros2_ws/install/drone_test_pkg:/home/ruili/install/first_order_boustrophedon_navigator:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/ruili/paint_drone_complete/build/paint_drone_vision
+[0.553s] -- Install configuration: ""
+[0.553s] -- Execute custom install script
+[0.553s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/share/paint_drone_vision/environment/pythonpath.sh
+[0.556s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/share/paint_drone_vision/environment/pythonpath.dsv
+[0.559s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/lib/python3.12/site-packages/paint_drone_vision-0.1.0-py3.12.egg-info/PKG-INFO
+[0.563s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/lib/python3.12/site-packages/paint_drone_vision-0.1.0-py3.12.egg-info/SOURCES.txt
+[0.566s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/lib/python3.12/site-packages/paint_drone_vision-0.1.0-py3.12.egg-info/dependency_links.txt
+[0.569s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/lib/python3.12/site-packages/paint_drone_vision-0.1.0-py3.12.egg-info/top_level.txt
+[0.572s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/lib/python3.12/site-packages/paint_drone_vision/__init__.py
+[0.575s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/lib/python3.12/site-packages/paint_drone_vision/wall_detector.py
+[0.578s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/share/ament_index/resource_index/package_run_dependencies/paint_drone_vision
+[0.581s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/share/ament_index/resource_index/parent_prefix_path/paint_drone_vision
+[0.584s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/share/paint_drone_vision/environment/ament_prefix_path.sh
+[0.587s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/share/paint_drone_vision/environment/ament_prefix_path.dsv
+[0.590s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/share/paint_drone_vision/environment/path.sh
+[0.593s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/share/paint_drone_vision/environment/path.dsv
+[0.596s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/share/paint_drone_vision/local_setup.bash
+[0.599s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/share/paint_drone_vision/local_setup.sh
+[0.602s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/share/paint_drone_vision/local_setup.zsh
+[0.605s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/share/paint_drone_vision/local_setup.dsv
+[0.608s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/share/paint_drone_vision/package.dsv
+[0.611s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/share/ament_index/resource_index/packages/paint_drone_vision
+[0.614s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/share/paint_drone_vision/cmake/paint_drone_visionConfig.cmake
+[0.617s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/share/paint_drone_vision/cmake/paint_drone_visionConfig-version.cmake
+[0.620s] -- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_vision/share/paint_drone_vision/package.xml
+[0.642s] Listing '/home/ruili/paint_drone_complete/install/paint_drone_vision/lib/python3.12/site-packages/paint_drone_vision'...
+[0.642s] Compiling '/home/ruili/paint_drone_complete/install/paint_drone_vision/lib/python3.12/site-packages/paint_drone_vision/__init__.py'...
+[0.642s] Compiling '/home/ruili/paint_drone_complete/install/paint_drone_vision/lib/python3.12/site-packages/paint_drone_vision/wall_detector.py'...
+[0.644s] -- Installing: /home/ruili/paint_drone_complete/install/paint_drone_vision/lib/paint_drone_vision/wall_detector
+[0.645s] Invoked command in '/home/ruili/paint_drone_complete/build/paint_drone_vision' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ruili/paint_drone_complete/install/paint_drone_gazebo:/home/ruili/paint_drone_complete/install/paint_drone_bringup:/home/ruili/paint_drone_complete/install/paint_drone_core:/home/ruili/paint_drone_complete/install/paint_task:/home/ruili/paint_drone_complete/install/paint_drone_vision:/home/ruili/ros2_ws/install/terrain_mapping_drone_control:/home/ruili/ros2_ws/install/terrain_mapping:/home/ruili/ros2_ws/install/terrain_map:/home/ruili/ros2_ws/install/drone_test_pkg:/home/ruili/install/first_order_boustrophedon_navigator:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/ruili/paint_drone_complete/build/paint_drone_vision

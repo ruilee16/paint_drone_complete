@@ -1,0 +1,63 @@
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.5.5 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/ruili/paint_drone_complete/build/paint_drone_core
+Built target ament_cmake_python_symlink_paint_drone_core
+running egg_info
+creating paint_drone_core.egg-info
+writing paint_drone_core.egg-info/PKG-INFO
+writing dependency_links to paint_drone_core.egg-info/dependency_links.txt
+writing top-level names to paint_drone_core.egg-info/top_level.txt
+writing manifest file 'paint_drone_core.egg-info/SOURCES.txt'
+reading manifest file 'paint_drone_core.egg-info/SOURCES.txt'
+writing manifest file 'paint_drone_core.egg-info/SOURCES.txt'
+Built target ament_cmake_python_build_paint_drone_core_egg
+-- Install configuration: ""
+-- Execute custom install script
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/share/paint_drone_core/environment/pythonpath.sh
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/share/paint_drone_core/environment/pythonpath.dsv
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/lib/python3.12/site-packages/paint_drone_core-0.1.0-py3.12.egg-info/PKG-INFO
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/lib/python3.12/site-packages/paint_drone_core-0.1.0-py3.12.egg-info/SOURCES.txt
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/lib/python3.12/site-packages/paint_drone_core-0.1.0-py3.12.egg-info/dependency_links.txt
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/lib/python3.12/site-packages/paint_drone_core-0.1.0-py3.12.egg-info/top_level.txt
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/lib/python3.12/site-packages/paint_drone_core/__init__.py
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/lib/python3.12/site-packages/paint_drone_core/mission_manager.py
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/lib/python3.12/site-packages/paint_drone_core/offboard_control.py
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/lib/python3.12/site-packages/paint_drone_core/spray_controller.py
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/share/ament_index/resource_index/package_run_dependencies/paint_drone_core
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/share/ament_index/resource_index/parent_prefix_path/paint_drone_core
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/share/paint_drone_core/environment/ament_prefix_path.sh
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/share/paint_drone_core/environment/ament_prefix_path.dsv
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/share/paint_drone_core/environment/path.sh
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/share/paint_drone_core/environment/path.dsv
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/share/paint_drone_core/local_setup.bash
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/share/paint_drone_core/local_setup.sh
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/share/paint_drone_core/local_setup.zsh
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/share/paint_drone_core/local_setup.dsv
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/share/paint_drone_core/package.dsv
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/share/ament_index/resource_index/packages/paint_drone_core
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/share/paint_drone_core/cmake/paint_drone_coreConfig.cmake
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/share/paint_drone_core/cmake/paint_drone_coreConfig-version.cmake
+-- Symlinking: /home/ruili/paint_drone_complete/install/paint_drone_core/share/paint_drone_core/package.xml
+Listing '/home/ruili/paint_drone_complete/install/paint_drone_core/lib/python3.12/site-packages/paint_drone_core'...
+Compiling '/home/ruili/paint_drone_complete/install/paint_drone_core/lib/python3.12/site-packages/paint_drone_core/__init__.py'...
+Compiling '/home/ruili/paint_drone_complete/install/paint_drone_core/lib/python3.12/site-packages/paint_drone_core/mission_manager.py'...
+Compiling '/home/ruili/paint_drone_complete/install/paint_drone_core/lib/python3.12/site-packages/paint_drone_core/offboard_control.py'...
+Compiling '/home/ruili/paint_drone_complete/install/paint_drone_core/lib/python3.12/site-packages/paint_drone_core/spray_controller.py'...
+-- Installing: /home/ruili/paint_drone_complete/install/paint_drone_core/lib/paint_drone_core/offboard_control
+-- Installing: /home/ruili/paint_drone_complete/install/paint_drone_core/lib/paint_drone_core/mission_manager
+-- Installing: /home/ruili/paint_drone_complete/install/paint_drone_core/lib/paint_drone_core/spray_controller

@@ -1,0 +1,9 @@
+# paint_drone_msgs/srv/StartMission.srv
+# Called by the user (CLI or GUI) to kick off an autonomous painting mission.
+
+string target_wall       # logical wall name: 'north', 'south', 'east', 'west'
+float32 spray_duration   # seconds to spray (0 = use default from params)
+string color             # optional: color label for logging (e.g. 'red')
+---
+bool accepted            # true if mission was queued
+string message           # human-readable status message

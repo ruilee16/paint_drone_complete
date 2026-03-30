@@ -1,0 +1,1 @@
+/home/ruili/paint_drone_complete/build/px4_msgs/rosidl_generator_cpp/px4_msgs/msg/detail/control_allocator_status__builder.hpp

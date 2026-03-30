@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>paint_drone_gazebo</name>
+  <version>0.1.0</version>
+  <description>Gazebo Harmonic simulation layer: world, SDF models, ros_gz_bridge config.</description>
+  <maintainer email="dev@paintdrone.local">Paint Drone Dev</maintainer>
+  <license>MIT</license>
+  <exec_depend>paint_drone_bringup</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>ros_gz_interfaces</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
